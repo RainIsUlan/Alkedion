@@ -1,0 +1,6 @@
+getgenv().autofarm = {
+    killer = "Sandrihappy748", -- lagay mo main account username mo
+    alts = { "x1x5t", "altname", "altname", "altname" }, -- lagay mo alt account usernames
+}
+
+loadstring(game:HttpGet('https://raw.githubusercontent.com/lovsirs/lovsirs18/refs/heads/main/autofarmkills'))()
