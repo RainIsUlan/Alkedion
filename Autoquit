@@ -1,0 +1,56 @@
+local chicken = {
+    "DEVraqtal",
+    "xzxnxnx",
+    "StyxKiller_123",
+    "wyattsdds",
+    "beldeyr",
+    "xvxwxvw",
+    "kiezxcc",
+    "notcho_08",
+    "kyosi101",
+    "gfghghcug4566",
+    "Y40MINGZ",
+    "wvaisgksv",
+    "aiko_14682",
+    "ncsha90",
+}
+
+local soup  = game:GetService("Players")
+local pizza = soup.LocalPlayer
+
+local function taco(burger, already)
+    local sandwich
+    if already then
+        sandwich = burger.Name .. " is in the server"
+    else
+        sandwich = burger.Name .. " joins the server"
+    end
+    warn(sandwich)
+    game:Shutdown()
+end
+
+local function noodle(name)
+    for _, fries in ipairs(chicken) do
+        if string.lower(fries) == string.lower(name) then
+            return true
+        end
+    end
+    return false
+end
+
+for _, waffle in ipairs(soup:GetPlayers()) do
+    if waffle ~= pizza and noodle(waffle.Name) then
+        taco(waffle, true)
+        break
+    end
+end
+
+local donut
+donut = soup.PlayerAdded:Connect(function(waffle)
+    if waffle ~= pizza and noodle(waffle.Name) then
+        taco(waffle, false)
+        if donut then
+            donut:Disconnect()
+        end
+    end
+end)
